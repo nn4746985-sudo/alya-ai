@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>ALYA AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #293247;
+}
+.logo {
+  color: #83baff;
+  font-size: 23px;
+  font-weight: bold;
+}
+.status {
+  color: #80e5b1;
+  font-size: 12px;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+.avatar {
+  width: 145px;
+  height: 145px;
+  margin: 25px auto;
+  border-radius: 50%;
+  background: linear-gradient(140deg,#263c69,#8bbcff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  box-shadow: 0 0 40px #407bc955;
+}
+h2, .subtitle {
+  text-align: center;
+}
+.subtitle {
+  color: #9baac1;
+  font-size: 14px;
+}
+#chat {
+  height: 310px;
+  overflow-y: auto;
+  background: #192235;
+  border: 1px solid #2b3b55;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 25px;
+}
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  line-height: 1.5;
+  background: #293b59;
+  overflow-wrap: anywhere;
+}
+.user {
+  background: #315c91;
+  margin-left: 30px;
+}
+.bot {
+  margin-right: 30px;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #40516d;
+  background: #192235;
+  color: white;
+  font-size: 15px;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 15px;
+  background: #609de9;
+  color: white;
+  font-size: 15px;
+}
+#voice {
+  width: 100%;
+  margin-top: 12px;
+  background: #34425b;
+}
+footer {
+  text-align: center;
+  color: #788ba8;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">ALYA AI</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+  <div class="avatar">✦</div>
+  <h2>Hello, I'm ALYA</h2>
+  <p class="subtitle">Your Personal AI Assistant</p>
+
+  <div id="chat">
+    <div class="message bot">
+      Hello! I'm ALYA. My interface is ready.
+      My AI brain is waiting to be connected!
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="input" placeholder="Message ALYA...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <button id="voice" onclick="startVoice()">🎙 Speak to ALYA</button>
+</main>
+
+<footer>ALYA AI • Personal Assistant • Version 1.0</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "My AI Brain is not connected yet. We will connect it in the next steps!",
+      "bot"
+    );
+  }, 500);
+}
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") sendMessage();
+});
+
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.onresult = (event) => {
+    input.value = event.results[0][0].transcript;
+  };
+  recognition.onerror = () => {
+    alert("Voice recognition failed. Please try again.");
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
