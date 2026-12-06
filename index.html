@@ -4,198 +4,885 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101522">
+<meta name="theme-color" content="#080b19">
 <title>ALYA AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080b19;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-body {
-  margin: 0;
-  background: #101522;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+
+.app{
+ width:100%;
+ max-width:650px;
+ height:100dvh;
+ margin:auto;
+ position:relative;
+ overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,#171d40,#080b19 70%);
 }
-header {
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #293247;
+
+header{
+ height:65px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 20px;
+ border-bottom:1px solid #222943;
 }
-.logo {
-  color: #83baff;
-  font-size: 23px;
-  font-weight: bold;
+
+.logo{
+ letter-spacing:4px;
+ font-weight:bold;
+ font-size:19px;
 }
-.status {
-  color: #80e5b1;
-  font-size: 12px;
+
+.online{
+ color:#80eac2;
+ font-size:11px;
 }
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px;
+
+.screen{
+ display:none;
+ height:calc(100% - 132px);
+ overflow-y:auto;
+ padding:18px;
 }
-.avatar {
-  width: 145px;
-  height: 145px;
-  margin: 25px auto;
-  border-radius: 50%;
-  background: linear-gradient(140deg,#263c69,#8bbcff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-  box-shadow: 0 0 40px #407bc955;
+
+.screen.active{display:block}
+
+/* HOME */
+
+.home{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ height:100%;
 }
-h2, .subtitle {
-  text-align: center;
+
+.home h2{
+ font-size:24px;
+ letter-spacing:3px;
+ margin:5px;
 }
-.subtitle {
-  color: #9baac1;
-  font-size: 14px;
+
+.home p{
+ color:#929bbd;
+ font-size:13px;
 }
-#chat {
-  height: 310px;
-  overflow-y: auto;
-  background: #192235;
-  border: 1px solid #2b3b55;
-  border-radius: 15px;
-  padding: 15px;
-  margin-top: 25px;
+
+.orb-wrap{
+ width:min(88vw,390px);
+ height:min(88vw,390px);
+ max-height:46vh;
+ position:relative;
+ margin:10px auto;
 }
-.message {
-  padding: 12px;
-  border-radius: 12px;
-  margin: 10px 0;
-  line-height: 1.5;
-  background: #293b59;
-  overflow-wrap: anywhere;
+
+#orb{
+ width:100%;
+ height:100%;
+ display:block;
 }
-.user {
-  background: #315c91;
-  margin-left: 30px;
+
+.orb-label{
+ color:#a7baff;
+ font-size:12px;
+ letter-spacing:3px;
+ margin-top:0;
 }
-.bot {
-  margin-right: 30px;
+
+.home-btn{
+ margin-top:24px;
+ padding:13px 25px;
+ background:#343d82;
+ color:white;
+ border:1px solid #727de0;
+ border-radius:30px;
 }
-.controls {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
+
+/* CHAT */
+
+.heading{
+ font-size:23px;
+ margin:8px 0;
 }
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1px solid #40516d;
-  background: #192235;
-  color: white;
-  font-size: 15px;
+
+.description{
+ color:#909aba;
+ font-size:13px;
 }
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 15px;
-  background: #609de9;
-  color: white;
-  font-size: 15px;
+
+.chatbox{
+ height:calc(100% - 120px);
+ display:flex;
+ flex-direction:column;
 }
-#voice {
-  width: 100%;
-  margin-top: 12px;
-  background: #34425b;
+
+.messages{
+ flex:1;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:12px 0;
 }
-footer {
-  text-align: center;
-  color: #788ba8;
-  font-size: 12px;
-  padding: 25px;
+
+.msg{
+ max-width:88%;
+ padding:12px 15px;
+ border-radius:16px;
+ line-height:1.5;
+ font-size:14px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
+
+.user{
+ align-self:flex-end;
+ background:#4b45a4;
+}
+
+.bot{
+ align-self:flex-start;
+ background:#202943;
+}
+
+.controls{
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+
+input{
+ min-width:0;
+ flex:1;
+ padding:14px;
+ border-radius:25px;
+ border:1px solid #343e66;
+ background:#171d32;
+ color:white;
+ outline:none;
+ font-size:14px;
+}
+
+button{
+ cursor:pointer;
+}
+
+.action{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ border:1px solid #5666ad;
+ background:#252f58;
+ color:white;
+ font-size:17px;
+}
+
+.send{
+ background:#6258d8;
+ border:0;
+}
+
+/* CAMERA */
+
+.camera-box{
+ margin-top:20px;
+ width:100%;
+ border-radius:18px;
+ background:#141b30;
+ overflow:hidden;
+ border:1px solid #343d65;
+ min-height:200px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+#video,#photo{
+ width:100%;
+ max-height:350px;
+ object-fit:contain;
+ display:none;
+}
+
+.camera-placeholder{
+ padding:40px 15px;
+ color:#a1abc9;
+ text-align:center;
+}
+
+.camera-buttons{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+
+.camera-buttons button{
+ flex:1;
+ min-width:110px;
+ padding:13px;
+ border-radius:12px;
+ border:1px solid #5967a9;
+ background:#28345f;
+ color:white;
+}
+
+#question{
+ width:100%;
+ margin-top:15px;
+ border-radius:12px;
+}
+
+#cameraResult{
+ margin-top:15px;
+ white-space:pre-wrap;
+ line-height:1.5;
+ font-size:14px;
+}
+
+/* SETTINGS */
+
+.setting{
+ background:#171e35;
+ padding:16px;
+ border-radius:13px;
+ margin-top:12px;
+}
+
+.setting small{
+ color:#9da8c8;
+ display:block;
+ margin-top:7px;
+}
+
+.danger{
+ background:#713b52;
+ border:0;
+ color:white;
+ padding:12px;
+ border-radius:10px;
+}
+
+/* NAVIGATION */
+
+nav{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ height:67px;
+ background:#10172a;
+ border-top:1px solid #303955;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+}
+
+nav button{
+ background:none;
+ border:0;
+ color:#929dbd;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+ font-size:11px;
+}
+
+nav button span{
+ font-size:20px;
+}
+
+nav button.active{
+ color:#9d9aff;
+}
+
 </style>
 </head>
 
 <body>
+<div class="app">
+
 <header>
-  <div class="logo">ALYA AI</div>
-  <div class="status">● SYSTEM ONLINE</div>
+ <div class="logo">ALYA AI</div>
+ <div class="online">● SYSTEM ONLINE</div>
 </header>
 
-<main>
-  <div class="avatar">✦</div>
-  <h2>Hello, I'm ALYA</h2>
-  <p class="subtitle">Your Personal AI Assistant</p>
+<!-- HOME SCREEN -->
 
-  <div id="chat">
-    <div class="message bot">
-      Hello! I'm ALYA. My interface is ready.
-      My AI brain is waiting to be connected!
-    </div>
+<section id="home" class="screen active">
+ <div class="home">
+
+  <h2>HELLO, I'M ALYA</h2>
+  <p>Your personal AI companion</p>
+
+  <div class="orb-wrap">
+   <canvas id="orb"></canvas>
+  </div>
+
+  <div class="orb-label" id="orbStatus">READY TO TALK</div>
+
+  <button class="home-btn" onclick="showScreen('chat')">
+   START CONVERSATION
+  </button>
+
+ </div>
+</section>
+
+<!-- CHAT SCREEN -->
+
+<section id="chat" class="screen">
+
+ <h2 class="heading">Chat with Alya</h2>
+ <p class="description">Ask anything in Hindi, Hinglish or English.</p>
+
+ <div class="chatbox">
+  <div class="messages" id="messages">
+   <div class="msg bot">
+    Hello! मैं ALYA हूँ। आज क्या बात करनी है?
+   </div>
   </div>
 
   <div class="controls">
-    <input id="input" placeholder="Message ALYA...">
-    <button onclick="sendMessage()">Send</button>
+   <button class="action" onclick="listen()">🎙</button>
+   <input id="chatInput" placeholder="Message ALYA...">
+   <button class="action send" id="send" onclick="sendMessage()">➤</button>
+  </div>
+ </div>
+
+</section>
+
+<!-- CAMERA SCREEN -->
+
+<section id="camera" class="screen">
+
+ <h2 class="heading">Camera Vision</h2>
+ <p class="description">Show ALYA something and ask about it.</p>
+
+ <div class="camera-box">
+
+  <div class="camera-placeholder" id="cameraPlaceholder">
+   <div style="font-size:42px">📷</div>
+   Camera is not active
   </div>
 
-  <button id="voice" onclick="startVoice()">🎙 Speak to ALYA</button>
-</main>
+  <video id="video" autoplay playsinline></video>
+  <img id="photo" alt="Captured image">
 
-<footer>ALYA AI • Personal Assistant • Version 1.0</footer>
+ </div>
+
+ <div class="camera-buttons">
+  <button onclick="startCamera()">Open Camera</button>
+  <button onclick="capturePhoto()">Capture</button>
+  <button onclick="stopCamera()">Stop Camera</button>
+ </div>
+
+ <input id="question" placeholder="What should Alya check?">
+
+ <div class="camera-buttons">
+  <button onclick="analyzePhoto()">Analyze Photo</button>
+ </div>
+
+ <div id="cameraResult"></div>
+
+ <canvas id="captureCanvas" hidden></canvas>
+
+</section>
+
+<!-- SETTINGS SCREEN -->
+
+<section id="settings" class="screen">
+
+ <h2 class="heading">Settings</h2>
+ <p class="description">Customize your ALYA experience.</p>
+
+ <div class="setting">
+  **Language**
+  <small>Hindi • Hinglish • English</small>
+ </div>
+
+ <div class="setting">
+  **AI Provider**
+  <small>Groq AI through secure Worker</small>
+ </div>
+
+ <div class="setting">
+  **Camera Privacy**
+  <small>Camera starts only after your permission.</small>
+ </div>
+
+ <div class="setting">
+  **Chat Memory**
+  <small>Conversation stays in this browser session only.</small>
+ </div>
+
+ <div class="setting">
+  <button class="danger" onclick="clearChat()">Clear Chat</button>
+ </div>
+
+</section>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav>
+ <button class="active" data-screen="home" onclick="showScreen('home')">
+  <span>◉</span>Home
+ </button>
+
+ <button data-screen="chat" onclick="showScreen('chat')">
+  <span>▤</span>Chat
+ </button>
+
+ <button data-screen="camera" onclick="showScreen('camera')">
+  <span>◎</span>Camera
+ </button>
+
+ <button data-screen="settings" onclick="showScreen('settings')">
+  <span>⚙</span>Settings
+ </button>
+</nav>
+
+</div>
 
 <script>
-const chat = document.getElementById("chat");
-const input = document.getElementById("input");
 
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+/* SCREEN NAVIGATION */
+
+let currentScreen="home";
+let cameraStream=null;
+
+function showScreen(name){
+
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+
+ document.getElementById(name).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.screen===name);
+ });
+
+ currentScreen=name;
+
+ if(name!=="camera"){
+  stopCamera();
+ }
+
 }
 
-function sendMessage() {
-  const text = input.value.trim();
-  if (!text) return;
+/* 3D PARTICLE ORB */
 
-  addMessage(text, "user");
-  input.value = "";
+const canvas=document.getElementById("orb");
+const ctx=canvas.getContext("2d");
 
-  setTimeout(() => {
-    addMessage(
-      "My AI Brain is not connected yet. We will connect it in the next steps!",
-      "bot"
-    );
-  }, 500);
+let W=0,H=0,DPR=1;
+let rotation=0;
+let pulse=0;
+
+function resizeOrb(){
+
+ const rect=canvas.getBoundingClientRect();
+
+ W=rect.width;
+ H=rect.height;
+
+ DPR=Math.min(window.devicePixelRatio||1,2);
+
+ canvas.width=W*DPR;
+ canvas.height=H*DPR;
+
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+
 }
 
-input.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") sendMessage();
-});
+window.addEventListener("resize",resizeOrb);
 
-function startVoice() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+const particles=[];
+const total=950;
+const golden=Math.PI*(3-Math.sqrt(5));
 
-  if (!SpeechRecognition) {
-    alert("Voice recognition is not supported in this browser.");
-    return;
+for(let i=0;i<total;i++){
+
+ const y=1-(i/(total-1))*2;
+ const r=Math.sqrt(1-y*y);
+ const a=golden*i;
+
+ particles.push({
+  x:Math.cos(a)*r,
+  y:y,
+  z:Math.sin(a)*r,
+  size:Math.random()*1.4+0.6
+ });
+
+}
+
+function animateOrb(){
+
+ requestAnimationFrame(animateOrb);
+
+ if(!W||!H)return;
+
+ ctx.clearRect(0,0,W,H);
+
+ rotation+=0.004;
+ pulse+=0.035;
+
+ const cx=W/2;
+ const cy=H/2;
+ const radius=Math.min(W,H)*0.36;
+
+ const breathing=1+Math.sin(pulse)*0.018;
+
+ const glow=ctx.createRadialGradient(
+  cx,cy,10,cx,cy,radius*1.6
+ );
+
+ glow.addColorStop(0,"rgba(85,100,255,.13)");
+ glow.addColorStop(1,"rgba(85,100,255,0)");
+
+ ctx.fillStyle=glow;
+ ctx.fillRect(0,0,W,H);
+
+ const c=Math.cos(rotation);
+ const s=Math.sin(rotation);
+
+ const points=[];
+
+ for(const p of particles){
+
+  const x=p.x*c-p.z*s;
+  const z=p.x*s+p.z*c;
+
+  const depth=3/(3-z*.75);
+  const wave=1+Math.sin(pulse+p.y*4)*.012;
+
+  points.push({
+   x:cx+x*radius*depth*breathing*wave,
+   y:cy+p.y*radius*depth*breathing*wave,
+   z:z,
+   size:p.size*depth
+  });
+
+ }
+
+ points.sort((a,b)=>a.z-b.z);
+
+ for(const p of points){
+
+  const alpha=.35+(p.z+1)*.3;
+
+  ctx.beginPath();
+
+  ctx.fillStyle=`rgba(140,160,255,${alpha})`;
+  ctx.shadowColor="#7c85ff";
+  ctx.shadowBlur=5;
+
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+
+ }
+
+ ctx.shadowBlur=0;
+
+}
+
+resizeOrb();
+animateOrb();
+
+/* AI CHAT */
+
+const WORKER_URL=
+"https://alya-ai-brain.nn4746985.workers.dev";
+
+let history=[];
+
+const messages=document.getElementById("messages");
+const chatInput=document.getElementById("chatInput");
+const sendButton=document.getElementById("send");
+
+function addMessage(text,type){
+
+ const el=document.createElement("div");
+
+ el.className="msg "+type;
+ el.textContent=text;
+
+ messages.appendChild(el);
+ messages.scrollTop=messages.scrollHeight;
+
+}
+
+async function askAI(newMessage){
+
+ history.push(newMessage);
+
+ try{
+
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:history})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok||!data.reply){
+   throw new Error("AI request failed");
   }
 
-  const recognition = new SpeechRecognition();
-  recognition.lang = "hi-IN";
-  recognition.onresult = (event) => {
-    input.value = event.results[0][0].transcript;
-  };
-  recognition.onerror = () => {
-    alert("Voice recognition failed. Please try again.");
-  };
-  recognition.start();
+  history.push({
+   role:"assistant",
+   content:data.reply
+  });
+
+  addMessage(data.reply,"bot");
+
+  document.getElementById("orbStatus").textContent="READY TO TALK";
+
+  return data.reply;
+
+ }catch(error){
+
+  history.pop();
+
+  const errorText="Connection error. Please try again.";
+  addMessage(errorText,"bot");
+
+  document.getElementById("orbStatus").textContent="CONNECTION ERROR";
+
+  return null;
+
+ }
+
 }
+
+async function sendMessage(){
+
+ const text=chatInput.value.trim();
+
+ if(!text||sendButton.disabled)return;
+
+ chatInput.value="";
+
+ addMessage(text,"user");
+
+ sendButton.disabled=true;
+
+ document.getElementById("orbStatus").textContent="THINKING...";
+
+ await askAI({
+  role:"user",
+  content:text
+ });
+
+ sendButton.disabled=false;
+
+}
+
+chatInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+/* VOICE INPUT */
+
+function listen(){
+
+ const Speech=
+ window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+
+ if(!Speech){
+  alert("Voice input is not supported in this browser.");
+  return;
+ }
+
+ const recognition=new Speech();
+
+ recognition.lang="hi-IN";
+
+ recognition.onstart=()=>{
+  document.getElementById("orbStatus").textContent="LISTENING...";
+ };
+
+ recognition.onresult=e=>{
+  chatInput.value=e.results[0][0].transcript;
+ };
+
+ recognition.onerror=()=>{
+  document.getElementById("orbStatus").textContent="READY TO TALK";
+ };
+
+ recognition.onend=()=>{
+  document.getElementById("orbStatus").textContent="READY TO TALK";
+ };
+
+ recognition.start();
+
+}
+
+/* CAMERA VISION */
+
+const video=document.getElementById("video");
+const photo=document.getElementById("photo");
+const cameraPlaceholder=document.getElementById("cameraPlaceholder");
+const captureCanvas=document.getElementById("captureCanvas");
+
+let capturedImage=null;
+
+async function startCamera(){
+
+ try{
+
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw new Error("Camera not supported");
+  }
+
+  stopCamera();
+
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"environment"},
+   audio:false
+  });
+
+  video.srcObject=cameraStream;
+
+  video.style.display="block";
+  photo.style.display="none";
+  cameraPlaceholder.style.display="none";
+
+  document.getElementById("cameraResult").textContent=
+   "Camera ready. Capture a photo when you are ready.";
+
+ }catch(error){
+
+  alert("Camera permission denied or camera unavailable.");
+
+ }
+
+}
+
+function stopCamera(){
+
+ if(cameraStream){
+
+  cameraStream.getTracks().forEach(track=>track.stop());
+
+  cameraStream=null;
+
+ }
+
+ video.srcObject=null;
+ video.style.display="none";
+
+}
+
+function capturePhoto(){
+
+ if(!cameraStream){
+  alert("First open the camera.");
+  return;
+ }
+
+ const width=video.videoWidth;
+ const height=video.videoHeight;
+
+ if(!width||!height)return;
+
+ const maxSize=1024;
+ const scale=Math.min(1,maxSize/Math.max(width,height));
+
+ captureCanvas.width=Math.round(width*scale);
+ captureCanvas.height=Math.round(height*scale);
+
+ const c=captureCanvas.getContext("2d");
+
+ c.drawImage(
+  video,
+  0,0,
+  captureCanvas.width,
+  captureCanvas.height
+ );
+
+ capturedImage=captureCanvas.toDataURL(
+  "image/jpeg",0.65
+ );
+
+ photo.src=capturedImage;
+ photo.style.display="block";
+
+ document.getElementById("cameraResult").textContent=
+  "Photo captured. You can now ask ALYA to analyze it.";
+
+ stopCamera();
+
+}
+
+/* SEND PHOTO TO VISION MODEL */
+
+async function analyzePhoto(){
+
+ if(!capturedImage){
+  alert("First capture a photo.");
+  return;
+ }
+
+ const question=
+ document.getElementById("question").value.trim()
+ ||"Describe what you can see in this image in Hindi.";
+
+ const resultBox=document.getElementById("cameraResult");
+
+ resultBox.textContent="ALYA is analyzing the photo...";
+
+ const content=[
+  {
+   type:"text",
+   text:question
+  },
+  {
+   type:"image_url",
+   image_url:{
+    url:capturedImage
+   }
+  }
+ ];
+
+ const reply=await askAI({
+  role:"user",
+  content:content
+ });
+
+ if(reply){
+  resultBox.textContent=reply;
+ }
+
+}
+
+function clearChat(){
+
+ history=[];
+
+ messages.innerHTML=
+ '<div class="msg bot">Hello! मैं ALYA हूँ। आज क्या बात करनी है?</div>';
+
+ document.getElementById("cameraResult").textContent="";
+
+ capturedImage=null;
+
+ photo.style.display="none";
+
+}
+
 </script>
 </body>
 </html>
